@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFarm | Quản lý nông trại thông minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">🌱</div><div><b>SmartFarm</b><small>SMART AGRICULTURE</small></div></div>
+      <div class="side-label">TỔNG QUAN</div>
+      <a class="nav active" href="#overview">▦ <span>Tổng quan</span></a>
+      <a class="nav" href="#devices">◉ <span>Điều khiển thiết bị</span></a>
+      <a class="nav" href="#automation">⚙ <span>Tự động hóa</span></a>
+      <a class="nav" href="#events">▤ <span>Nhật ký hoạt động</span></a>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-heading"><span class="dot" id="sideDot"></span><b id="sideConnection">Đang kết nối...</b></div>
+          <small id="sideBroker">broker.hivemq.com</small>
+          <small id="sideTopic">smartfarm/kma3f92d71</small>
+        </div>
+        <div class="profile"><div class="avatar">SF</div><div><b>Smart Farm</b><small>ESP32 Controller</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">HỆ THỐNG GIÁM SÁT NÔNG TRẠI</div><h1>Trung tâm điều khiển</h1><p class="sub">Theo dõi môi trường và quản lý thiết bị theo thời gian thực.</p></div>
+        <div class="top-actions"><div class="clock"><b id="clock">--:--:--</b><small id="date">--/--/----</small></div><div class="status-pill" id="connectionPill"><span class="dot"></span><span id="connectionText">Đang kết nối</span></div></div>
+      </header>
+
+      <section class="alert-banner hidden" id="alertBanner"><div class="alert-symbol">!</div><div><b>Cảnh báo hệ thống</b><p id="alertText">Không có cảnh báo.</p></div><button class="outline-btn" id="muteBtn">Tắt còi</button></section>
+
+      <section id="overview">
+        <div class="section-heading"><div><h2>Thông số môi trường</h2><p>Dữ liệu mới nhất nhận từ các cảm biến ESP32</p></div><span class="live-label"><i></i> LIVE DATA</span></div>
+        <div class="sensor-grid">
+          <article class="sensor-card"><div class="sensor-top"><span>Nhiệt độ không khí</span><span class="sensor-icon orange">♨</span></div><div class="metric"><strong id="temp">--</strong><span>°C</span></div><div class="meter"><i id="tempBar"></i></div><small id="tempHint">Đang chờ dữ liệu</small></article>
+          <article class="sensor-card"><div class="sensor-top"><span>Độ ẩm không khí</span><span class="sensor-icon blue">◌</span></div><div class="metric"><strong id="hum">--</strong><span>%</span></div><div class="meter"><i id="humBar"></i></div><small id="humHint">Đang chờ dữ liệu</small></article>
+          <article class="sensor-card"><div class="sensor-top"><span>Độ ẩm đất</span><span class="sensor-icon green">♧</span></div><div class="metric"><strong id="soil">--</strong><span>%</span></div><div class="meter"><i id="soilBar"></i></div><small id="soilHint">Đang chờ dữ liệu</small></article>
+          <article class="sensor-card"><div class="sensor-top"><span>Cường độ ánh sáng</span><span class="sensor-icon yellow">☼</span></div><div class="metric"><strong id="lux">--</strong><span>lux</span></div><div class="meter"><i id="luxBar"></i></div><small id="luxHint">Mức ánh sáng</small></article>
+          <article class="sensor-card"><div class="sensor-top"><span>Mực nước bể chứa</span><span class="sensor-icon cyan">▤</span></div><div class="metric"><strong id="tank">--</strong><span>%</span></div><div class="meter"><i id="tankBar"></i></div><small id="tankHint">Đang chờ dữ liệu</small></article>
+          <article class="sensor-card"><div class="sensor-top"><span>Khoảng cách mặt nước</span><span class="sensor-icon purple">↕</span></div><div class="metric"><strong id="dist">--</strong><span>cm</span></div><div class="meter"><i id="distBar"></i></div><small>HC-SR04</small></article>
+        </div>
+      </section>
+
+      <section class="mode-row">
+        <div><div class="eyebrow">CHẾ ĐỘ VẬN HÀNH</div><h2>Điều khiển nông trại</h2><p>Chọn chế độ tự động hoặc điều khiển thủ công từ xa.</p></div>
+        <div class="mode-switch"><button id="autoMode" class="mode-btn selected">✦ AUTO</button><button id="manualMode" class="mode-btn">☷ MANUAL</button></div>
+      </section>
+
+      <section id="devices">
+        <div class="section-heading"><div><h2>Thiết bị trong nông trại</h2><p>Trạng thái được đồng bộ trực tiếp với ESP32</p></div></div>
+        <div class="device-grid">
+          <article class="device-card"><div class="device-icon">💧</div><div class="device-info"><b>Máy bơm tưới</b><small id="pumpState">Đang tắt</small></div><label class="toggle"><input type="checkbox" id="pump"><span></span></label></article>
+          <article class="device-card"><div class="device-icon">🌀</div><div class="device-info"><b>Quạt thông gió</b><small id="fanState">Đang tắt</small></div><label class="toggle"><input type="checkbox" id="fan"><span></span></label></article>
+          <article class="device-card"><div class="device-icon">💡</div><div class="device-info"><b>Đèn trồng cây</b><small id="lampState">Đang tắt</small></div><label class="toggle"><input type="checkbox" id="lamp"><span></span></label></article>
+          <article class="device-card"><div class="device-icon">🌫️</div><div class="device-info"><b>Hệ thống phun sương</b><small id="mistState">Đang tắt</small></div><label class="toggle"><input type="checkbox" id="mist"><span></span></label></article>
+        </div>
+        <div class="control-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Điều khiển rèm che nắng</h3><p>Điều chỉnh góc servo từ 0° đến 90°</p></div><span class="panel-icon">🪟</span></div><div class="roof-visual"><span>☀️</span><div class="roof-track"><i id="roofVisual"></i></div><span>🌱</span></div><div class="range-label"><span>Mở rèm (0°)</span><b id="roofValue">0°</b><span>Đóng rèm (90°)</span></div><input type="range" id="roofRange" min="0" max="90" value="0"><button class="primary-btn full" id="roofApply">Cập nhật vị trí rèm</button></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Tưới tiêu theo thời gian</h3><p>Hẹn thời gian bật máy bơm</p></div><span class="panel-icon">⏱️</span></div><label class="field-label" for="waterSeconds">Thời gian tưới (giây)</label><div class="input-row"><input type="number" id="waterSeconds" min="1" max="3600" value="30"><span>giây</span></div><div class="quick-times"><button data-sec="10">10 giây</button><button data-sec="30">30 giây</button><button data-sec="60">1 phút</button><button data-sec="300">5 phút</button></div><div class="watering-status" id="wateringStatus">Chưa có lịch tưới đang chạy</div><div class="button-row"><button class="primary-btn" id="startWater">▶ Bắt đầu tưới</button><button class="danger-btn" id="cancelWater">Hủy tưới</button></div></article>
+        </div>
+      </section>
+
+      <section id="automation">
+        <div class="section-heading"><div><h2>Cấu hình tự động hóa</h2><p>Thiết lập ngưỡng cảm biến để ESP32 tự vận hành</p></div><button class="outline-btn" id="resetConfig">Khôi phục mặc định</button></div>
+        <div class="config-grid">
+          <div class="config-item"><label>Độ ẩm đất bật bơm</label><div><input id="soilLow" type="number" min="0" max="95" value="35"><span>%</span></div></div>
+          <div class="config-item"><label>Độ ẩm đất tắt bơm</label><div><input id="soilHigh" type="number" min="0" max="100" value="60"><span>%</span></div></div>
+          <div class="config-item"><label>Nhiệt độ bật quạt</label><div><input id="tempHigh" type="number" min="0" max="80" value="32"><span>°C</span></div></div>
+          <div class="config-item"><label>Độ ẩm không khí phun sương</label><div><input id="humLow" type="number" min="0" max="100" value="45"><span>%</span></div></div>
+          <div class="config-item"><label>Ánh sáng bật đèn</label><div><input id="luxLow" type="number" min="0" value="200"><span>lux</span></div></div>
+          <div class="config-item"><label>Ánh sáng kéo rèm</label><div><input id="luxHigh" type="number" min="0" value="20000"><span>lux</span></div></div>
+          <div class="config-item"><label>Mực nước tối thiểu bảo vệ bơm</label><div><input id="tankMin" type="number" min="0" max="90" value="20"><span>%</span></div></div>
+        </div>
+        <div class="config-footer"><small>Ngưỡng được lưu trong bộ nhớ ESP32 (Preferences/NVS).</small><button class="primary-btn" id="saveConfig">Lưu cấu hình</button></div>
+      </section>
+
+      <section id="events">
+        <div class="section-heading"><div><h2>Nhật ký hoạt động</h2><p>Các sự kiện nhận được từ thiết bị</p></div><button class="outline-btn" id="clearEvents">Xóa nhật ký</button></div>
+        <div class="event-panel"><div class="event-head"><span>SỰ KIỆN</span><span>THỜI GIAN</span></div><div id="eventList" class="event-list"><div class="empty">Chưa có sự kiện. Hãy kết nối ESP32 để nhận nhật ký.</div></div></div>
+      </section>
+
+      <footer><span>© 2026 SmartFarm · Lab 3.1</span><span>ESP32 · MQTT · HiveMQ</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
